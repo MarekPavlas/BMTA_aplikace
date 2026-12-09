@@ -1,19 +1,18 @@
+# Android Studio / IntelliJ
 *.iml
+/.idea/
+
+# Gradle a Kotlin
 .gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
+.kotlin
 /build
 /captures
 .externalNativeBuild
 .cxx
-local.properties
-.kotlin
 
-# Záloha hotové aplikace – nenahrávat na GitHub
-/_zaloha_hotove_aplikace/
+# Lokální nastavení (cesta k SDK)
+local.properties
+
+# Systém
+.DS_Store
+Thumbs.db
