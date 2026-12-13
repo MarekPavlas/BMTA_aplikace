@@ -8,6 +8,8 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.app.WorkoutApplication
 import com.example.app.ui.detail.WorkoutDetailViewModel
 import com.example.app.ui.edit.WorkoutEditViewModel
+import com.example.app.ui.settings.SettingsViewModel
+import com.example.app.ui.stats.StatsViewModel
 import com.example.app.ui.workouts.WorkoutListViewModel
 
 /**
@@ -16,6 +18,9 @@ import com.example.app.ui.workouts.WorkoutListViewModel
  */
 object AppViewModelProvider {
     val Factory = viewModelFactory {
+        initializer {
+            MainViewModel(app().container.settingsRepository)
+        }
         initializer {
             WorkoutListViewModel(
                 app().container.workoutRepository,
@@ -33,6 +38,18 @@ object AppViewModelProvider {
                 createSavedStateHandle(),
                 app().container.workoutRepository,
                 app().container.sportRepository
+            )
+        }
+        initializer {
+            StatsViewModel(
+                app().container.workoutRepository,
+                app().container.settingsRepository
+            )
+        }
+        initializer {
+            SettingsViewModel(
+                app().container.settingsRepository,
+                app().container.workoutRepository
             )
         }
     }

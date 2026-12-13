@@ -4,7 +4,7 @@ Semestrální práce z předmětu **BMTA** – mobilní aplikace pro Android v K
 
 **Autor:** Marek Pavlas
 
-> **Stav:** rozpracováno – hotová databáze (Room), seznam tréninků, přidání/úprava/smazání a detail tréninku.
+> **Stav:** rozpracováno – hotové tréninky (seznam, filtry, formulář, detail), statistiky s týdenním cílem, nastavení s tmavým režimem a rozložení pro otočení displeje. Zbývá správa sportů.
 
 ## Anotace
 
@@ -16,9 +16,9 @@ Workout Tracker je mobilní aplikace pro Android, která slouží k zaznamenáv�
 - [ ] správa druhů sportu
 - [x] seznam tréninků s vyhledáváním a filtrováním podle sportu a období
 - [x] detail tréninku
-- [ ] statistiky – celkový čas, vzdálenost a počet tréninků za týden / měsíc, rozpis podle sportů, osobní rekordy
-- [ ] týdenní cíl s ukazatelem plnění
-- [ ] nastavení – tmavý režim, výše týdenního cíle
+- [x] statistiky – celkový čas, vzdálenost a počet tréninků za týden / měsíc, rozpis podle sportů, osobní rekordy
+- [x] týdenní cíl s ukazatelem plnění
+- [x] nastavení – tmavý režim, výše týdenního cíle
 
 ## Zadání semestrální práce
 

@@ -9,3 +9,21 @@ data class WorkoutWithSport(
     @Relation(parentColumn = "sportId", entityColumn = "id")
     val sport: SportEntity
 )
+
+/** Souhrn tréninků za zvolené období. */
+data class PeriodSummary(
+    val workoutCount: Int,
+    val totalMinutes: Int,
+    val totalDistanceKm: Double,
+    val totalCalories: Int
+)
+
+/** Souhrn tréninků jednoho sportu za období. */
+data class SportSummary(
+    val sportId: Long,
+    val name: String,
+    val emoji: String,
+    val workoutCount: Int,
+    val totalMinutes: Int,
+    val totalDistanceKm: Double
+)

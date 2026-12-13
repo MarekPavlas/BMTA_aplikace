@@ -4,6 +4,7 @@ import android.content.Context
 import com.example.app.data.local.AppDatabase
 import com.example.app.data.repository.SportRepository
 import com.example.app.data.repository.WorkoutRepository
+import com.example.app.data.settings.SettingsRepository
 
 /**
  * Jednoduchý DI kontejner. Vytváří databázi a repository jen jednou
@@ -16,10 +17,14 @@ class AppContainer(context: Context) {
     private val database: AppDatabase by lazy { AppDatabase.getDatabase(appContext) }
 
     val workoutRepository: WorkoutRepository by lazy {
-        WorkoutRepository(database.workoutDao())
+        WorkoutRepository(database.workoutDao(), database.sportDao())
     }
 
     val sportRepository: SportRepository by lazy {
         SportRepository(database.sportDao())
+    }
+
+    val settingsRepository: SettingsRepository by lazy {
+        SettingsRepository(appContext)
     }
 }

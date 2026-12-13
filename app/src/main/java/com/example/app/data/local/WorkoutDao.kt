@@ -43,9 +43,56 @@ interface WorkoutDao {
     @Insert
     suspend fun insert(workout: WorkoutEntity): Long
 
+    @Insert
+    suspend fun insertAll(workouts: List<WorkoutEntity>)
+
     @Update
     suspend fun update(workout: WorkoutEntity)
 
     @Query("DELETE FROM workouts WHERE id = :id")
     suspend fun deleteById(id: Long)
+
+    @Query("DELETE FROM workouts")
+    suspend fun deleteAll()
+
+    // ---------- Statistiky ----------
+
+    @Query(
+        """
+        SELECT COUNT(*) AS workoutCount,
+               COALESCE(SUM(durationMinutes), 0) AS totalMinutes,
+               COALESCE(SUM(distanceKm), 0.0) AS totalDistanceKm,
+               COALESCE(SUM(calories), 0) AS totalCalories
+        FROM workouts
+        WHERE date BETWEEN :fromDay AND :toDay
+        """
+    )
+    fun observeSummary(fromDay: Long, toDay: Long): Flow<PeriodSummary>
+
+    @Query(
+        """
+        SELECT s.id AS sportId, s.name AS name, s.emoji AS emoji,
+               COUNT(w.id) AS workoutCount,
+               COALESCE(SUM(w.durationMinutes), 0) AS totalMinutes,
+               COALESCE(SUM(w.distanceKm), 0.0) AS totalDistanceKm
+        FROM workouts w
+        INNER JOIN sports s ON s.id = w.sportId
+        WHERE w.date BETWEEN :fromDay AND :toDay
+        GROUP BY s.id, s.name, s.emoji
+        ORDER BY totalMinutes DESC
+        """
+    )
+    fun observeSportSummaries(fromDay: Long, toDay: Long): Flow<List<SportSummary>>
+
+    @Transaction
+    @Query("SELECT * FROM workouts ORDER BY durationMinutes DESC, date DESC LIMIT 1")
+    fun observeLongest(): Flow<WorkoutWithSport?>
+
+    @Transaction
+    @Query("SELECT * FROM workouts WHERE distanceKm > 0 ORDER BY distanceKm DESC, date DESC LIMIT 1")
+    fun observeFarthest(): Flow<WorkoutWithSport?>
+
+    @Transaction
+    @Query("SELECT * FROM workouts WHERE calories > 0 ORDER BY calories DESC, date DESC LIMIT 1")
+    fun observeMostCalories(): Flow<WorkoutWithSport?>
 }
