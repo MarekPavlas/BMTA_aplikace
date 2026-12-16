@@ -13,6 +13,15 @@ interface SportDao {
     @Query("SELECT * FROM sports ORDER BY name COLLATE NOCASE")
     fun observeAll(): Flow<List<SportEntity>>
 
+    @Query(
+        """
+        SELECT s.*, (SELECT COUNT(*) FROM workouts w WHERE w.sportId = s.id) AS workoutCount
+        FROM sports s
+        ORDER BY s.name COLLATE NOCASE
+        """
+    )
+    fun observeAllWithCount(): Flow<List<SportWithCount>>
+
     @Query("SELECT * FROM sports ORDER BY name COLLATE NOCASE")
     suspend fun getAll(): List<SportEntity>
 

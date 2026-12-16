@@ -10,6 +10,7 @@ import androidx.navigation.navArgument
 import com.example.app.ui.detail.WorkoutDetailScreen
 import com.example.app.ui.edit.WorkoutEditScreen
 import com.example.app.ui.settings.SettingsScreen
+import com.example.app.ui.sports.SportsScreen
 import com.example.app.ui.stats.StatsScreen
 import com.example.app.ui.workouts.WorkoutListScreen
 
@@ -18,6 +19,7 @@ object Routes {
     const val WORKOUTS = "workouts"
     const val STATS = "stats"
     const val SETTINGS = "settings"
+    const val SPORTS = "sports"
 
     const val ARG_WORKOUT_ID = "workoutId"
     const val DETAIL = "workout/{$ARG_WORKOUT_ID}"
@@ -53,7 +55,12 @@ fun AppNavHost(
             )
         }
         composable(Routes.SETTINGS) {
-            SettingsScreen()
+            SettingsScreen(
+                onManageSports = { navController.navigate(Routes.SPORTS) }
+            )
+        }
+        composable(Routes.SPORTS) {
+            SportsScreen(onNavigateUp = { navController.navigateUp() })
         }
         composable(
             route = Routes.DETAIL,

@@ -18,6 +18,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.Card
@@ -59,6 +60,7 @@ import com.example.app.ui.common.ConfirmDialog
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
+    onManageSports: () -> Unit,
     viewModel: SettingsViewModel = viewModel(factory = AppViewModelProvider.Factory)
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
@@ -100,6 +102,7 @@ fun SettingsScreen(
                     onValueChange = viewModel::changeGoalValue
                 )
                 DataCard(
+                    onManageSports = onManageSports,
                     onAddDemoData = viewModel::addDemoData,
                     onDeleteAll = { showDeleteAllDialog = true }
                 )
@@ -220,11 +223,22 @@ private fun GoalCard(
 
 @Composable
 private fun DataCard(
+    onManageSports: () -> Unit,
     onAddDemoData: () -> Unit,
     onDeleteAll: () -> Unit
 ) {
     Card(modifier = Modifier.fillMaxWidth()) {
         CardTitle("Data")
+        ListItem(
+            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+            modifier = Modifier.clickable(onClick = onManageSports),
+            headlineContent = { Text("Spravovat sporty") },
+            supportingContent = { Text("Přidat, upravit nebo smazat druhy sportu") },
+            trailingContent = {
+                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+            }
+        )
+        HorizontalDivider()
         ListItem(
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
             modifier = Modifier.clickable(onClick = onAddDemoData),

@@ -10,6 +10,12 @@ data class WorkoutWithSport(
     val sport: SportEntity
 )
 
+/** Sport + počet tréninků, které k němu patří. */
+data class SportWithCount(
+    @Embedded val sport: SportEntity,
+    val workoutCount: Int
+)
+
 /** Souhrn tréninků za zvolené období. */
 data class PeriodSummary(
     val workoutCount: Int,

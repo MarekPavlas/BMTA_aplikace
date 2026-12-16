@@ -15,7 +15,6 @@ data class SportEntity(
     val tracksDistance: Boolean
 )
 
-/** Jeden trénink. Vazba N:1 na [SportEntity]. */
 @Entity(
     tableName = "workouts",
     foreignKeys = [
@@ -31,7 +30,6 @@ data class SportEntity(
 data class WorkoutEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val sportId: Long,
-    /** Datum tréninku jako epoch day (LocalDate.toEpochDay()). */
     val date: Long,
     val durationMinutes: Int,
     val distanceKm: Double?,

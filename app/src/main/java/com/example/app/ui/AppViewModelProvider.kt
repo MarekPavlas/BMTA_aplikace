@@ -9,6 +9,7 @@ import com.example.app.WorkoutApplication
 import com.example.app.ui.detail.WorkoutDetailViewModel
 import com.example.app.ui.edit.WorkoutEditViewModel
 import com.example.app.ui.settings.SettingsViewModel
+import com.example.app.ui.sports.SportsViewModel
 import com.example.app.ui.stats.StatsViewModel
 import com.example.app.ui.workouts.WorkoutListViewModel
 
@@ -45,6 +46,9 @@ object AppViewModelProvider {
                 app().container.workoutRepository,
                 app().container.settingsRepository
             )
+        }
+        initializer {
+            SportsViewModel(app().container.sportRepository)
         }
         initializer {
             SettingsViewModel(
