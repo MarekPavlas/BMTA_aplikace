@@ -20,27 +20,6 @@ Workout Tracker je mobilní aplikace pro Android, která slouží k zaznamenáv�
 - [x] týdenní cíl (počet tréninků, minuty nebo kilometry) s ukazatelem plnění
 - [x] nastavení – vzhled (podle systému / světlý / tmavý), výše týdenního cíle, ukázková data
 
-## Zadání semestrální práce
-
-Semestrální práce bude ve formě aplikace naprogramované v Kotlinu pro Android. Aplikace bude obsahovat veškeré náležitosti, které byly odpřednášeny. Aplikace může být jednoduchá hra, popř. jednoduchý systém pro správu obsahu (typu chatovací aplikace, ukládání údajů zadaných uživatelem atp.).
-
-### Zápočet
-
-- vypracovat zadané codelaby (není nutné odevzdávat)
-- prezentace projektu při zkoušce
-
-### Zkouška
-
-Odevzdat funkční vlastní projekt vytvořený samostatně nebo ve dvojicích:
-
-- aktivní účast všech členů týmu – v logu gitu bude vidět, jaké části student odevzdal
-- použití architektury MVVM
-- grafická část aktivity bude počítat s otočením a přepnutím do nočního režimu
-- použití recycler view / lazy view
-- načítání a ukládání dat do databáze nebo JSON souboru
-- v zápočtovém týdnu tým prezentuje aplikaci v aktuálním stavu rozpracovanosti
-- aplikaci lze odevzdat k datu zkoušky
-
 ## Jak aplikace splňuje požadavky
 
 | Požadavek | Řešení |
